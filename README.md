@@ -1,20 +1,3 @@
-# Valorem Advisors – AI Engineer Technical Assignment
-
-Two independent projects, each with its own `requirements.txt`.
-
-## Project 1 – BSE India Top Gainers (Playwright + Flask)
-```bash
-cd project1_bse_scraper
-pip install -r requirements.txt && playwright install chromium
-python app.py            # http://localhost:5000
-python scraper.py        # console check; HEADLESS=0 to watch the browser
-```
-**Approach**
-- Playwright (Chromium) with a realistic UA, `navigator.webdriver` hidden, `en-IN` locale.
-- **Wait strategy:** `domcontentloaded`, then poll the page and every frame until a populated table (≥5 rows with LTP/Chg headers) appears – i.e. wait for DOM hydration rather than sleeping a fixed time.
-- **Header-driven column mapping** (not fixed indexes), so a column re-order on BSE doesn't break extraction. Security code is read from the code column, or from the row's link URL.
-- Fields: Security Code, Company Name, LTP, % Change. No financial wrappers used.
-- Flask serves the table; scraping runs in a background thread (60 s TTL cache, "Refresh now" button, `/api/gainers` JSON). Failures are shown in the UI, and a screenshot + HTML dump is saved to `debug/`.
 
 ## Project 2 – Provider-agnostic Annual Report Knowledge Engine
 ```bash
